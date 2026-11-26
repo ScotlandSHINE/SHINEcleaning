@@ -29,7 +29,7 @@ summary_proportions_multiple <-
             dplyr::mutate(class = stringr::str_flatten(concat_class, collapse = ", ", last = " and ")) |>
             dplyr::group_by(.data$gender, .data$class) |>
             dplyr::mutate(
-              dplyr::across(dplyr::everything(), ~dplyr::na_if(.x, "Prefer not to say")),
+              dplyr::across(dplyr::where(is.character), ~dplyr::na_if(.x, "Prefer not to say")),
               dplyr::across(dplyr::everything(), success),
               ) |>
             dplyr::summarise(dplyr::across(dplyr::everything(), list(numerator = ~sum(.x, na.rm = TRUE),
@@ -52,7 +52,7 @@ summary_proportions_multiple <-
       dplyr::select("gender", "class", !!!names(varslist)) |>
       dplyr::group_by(.data$gender, .data$class) |>
       dplyr::mutate(
-        dplyr::across(dplyr::everything(), ~dplyr::na_if(.x, "Prefer not to say")),
+        dplyr::across(dplyr::where(is.character), ~dplyr::na_if(.x, "Prefer not to say")),
         dplyr::across(dplyr::everything(), success),
         ) |>
       dplyr::summarise(dplyr::across(dplyr::everything(), list(numerator = ~sum(.x, na.rm = TRUE),
