@@ -207,3 +207,17 @@ test_that("FAS score output", {
 
   expect_identical(results_out, expected_out)
 })
+
+
+test_that("`discrimination_tidy` handles wrong data types", {
+
+
+  data <- data.frame(
+    disc2_1 = as.numeric(NA),
+    disc1_1 = as.character(NA),
+    disc2_2 = as.logical(NA)
+  )
+
+  expect_no_error(discrimination_tidy(data))
+
+})
