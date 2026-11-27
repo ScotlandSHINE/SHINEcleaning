@@ -23,7 +23,7 @@ prep_hbsc <- function(dat, create_cols = FALSE) {
 
   dat |>
     dplyr::mutate(
-      fields2 = dplyr::case_match(
+      fields2 = dplyr::recode_values(
         .data$fields,
         "sch1_1" ~ "sch1_I like it a lot",
         "sch1_2" ~ "sch1_I like it a bit",
@@ -38,7 +38,7 @@ prep_hbsc <- function(dat, create_cols = FALSE) {
         "sch3_3" ~ "sch3_Sometimes",
         "sch3_4" ~ "sch3_Often",
         "sch3_5" ~ "sch3_Always",
-        .default = .data$fields
+        default = .data$fields
       ),
       q = stringr::str_split_i(.data$fields2, "_", 1),
       level = stringr::str_split_i(.data$fields2, "_", 2),
@@ -52,24 +52,24 @@ prep_hbsc <- function(dat, create_cols = FALSE) {
     ) |>
     dplyr::mutate(
       class = stringr::str_to_upper(.data$class),
-      gender = dplyr::case_match(
+      gender = dplyr::recode_values(
         .data$gender,
         "boys" ~ "Boy",
         "girls" ~ "Girl",
-        .default = .data$gender
+        default = .data$gender
       ),
-      level = dplyr::case_match(
+      level = dplyr::recode_values(
         .data$level,
         "excellent" ~ "Excellent",
         "good" ~ "Good",
         "fair" ~ "Fair",
         "poor" ~ "Poor",
-        .default = .data$level
+        default = .data$level
       ),
-      q = dplyr::case_match(
+      q = dplyr::recode_values(
         .data$q,
         "aswscore" ~ "asw_score",
-        .default = .data$q
+        default = .data$q
       ),
     )
 }
@@ -112,7 +112,7 @@ get_hbsc_prop <- function(classes, success, var = NULL) {
   out <- data |>
     dplyr::mutate(
       prop = .data$prop / 100,
-      gender = dplyr::case_match(
+      gender = dplyr::recode_values(
         .data$gender,
         "Boy" ~ "Boys (Scotland)",
         "Girl" ~ "Girls (Scotland)"
@@ -140,7 +140,7 @@ get_hbsc_score <- function(classes, var) {
 
   out <- data |>
     dplyr::mutate(
-      gender = dplyr::case_match(
+      gender = dplyr::recode_values(
         .data$gender,
         "Boy" ~ "Boys (Scotland)",
         "Girl" ~ "Girls (Scotland)"

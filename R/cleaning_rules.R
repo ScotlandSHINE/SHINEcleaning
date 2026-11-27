@@ -52,17 +52,17 @@ duration_too_short <- function(data) {
 
 #' @rdname validators
 no_test_responses <- function(data) {
-  should_include <- dplyr::case_match(
+  should_include <- dplyr::recode_values(
     data$Status,
     "IP Address"      ~ TRUE,
     "Survey Preview"  ~ FALSE,
-    .default          = FALSE
+    default          = FALSE
   )
-  message <- dplyr::case_match(
+  message <- dplyr::recode_values(
     data$Status,
     "IP Address"      ~ "",
     "Survey Preview"  ~ "Preview response",
-    .default          = "Unexpected response type"
+    default          = "Unexpected response type"
   )
   tibble::tibble(
     include = should_include,
